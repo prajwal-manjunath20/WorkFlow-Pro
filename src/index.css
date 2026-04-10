@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #18212f;
+  background: linear-gradient(135deg, #f7f3eb 0%, #eef4ea 45%, #f3efe7 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(214, 168, 79, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(91, 117, 65, 0.18), transparent 28%),
+    linear-gradient(135deg, #f7f3eb 0%, #eef4ea 45%, #f3efe7 100%);
+  color: #18212f;
+}
+
+body[data-theme="dark"] {
+  background: radial-gradient(circle at top left, rgba(214, 168, 79, 0.16), transparent 24%),
+    radial-gradient(circle at bottom right, rgba(91, 117, 65, 0.25), transparent 24%),
+    linear-gradient(160deg, #101926 0%, #18212f 55%, #0e141d 100%);
+  color: #f4f7f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.panel {
+  @apply rounded-3xl border border-white/50 bg-white/80 shadow-panel backdrop-blur;
+}
+
+body[data-theme="dark"] .panel {
+  @apply border-white/10 bg-slate-900/70;
+}
+
+.field {
+  @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100;
+}
+
+body[data-theme="dark"] .field {
+  @apply border-slate-700 bg-slate-950 text-slate-100 focus:ring-brand-900;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-2xl px-4 py-2.5 text-sm font-semibold transition;
+}
+
+.btn-primary {
+  @apply btn bg-brand-500 text-white hover:bg-brand-600;
+}
+
+.btn-secondary {
+  @apply btn bg-slate-900 text-white hover:bg-slate-700;
+}
+
+.btn-ghost {
+  @apply btn border border-slate-200 bg-white/70 text-slate-700 hover:bg-slate-100;
+}
+
+body[data-theme="dark"] .btn-ghost {
+  @apply border-slate-700 bg-slate-900/70 text-slate-100 hover:bg-slate-800;
+}
+
+.page-grid {
+  @apply grid gap-6;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .panel {
+    box-shadow: none;
+    border: 1px solid #d5dce5;
+    background: white;
+  }
+}
