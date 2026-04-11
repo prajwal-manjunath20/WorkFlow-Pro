@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { backendMode } from "../api/dataSource";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -13,6 +14,7 @@ const RegisterPage = () => {
     role: "Employee",
     title: "Team Member"
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [validationError, setValidationError] = useState("");
 
   const handleSubmit = async (event) => {
@@ -42,7 +44,11 @@ const RegisterPage = () => {
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="panel w-full max-w-2xl p-8">
         <h1 className="font-display text-3xl font-bold">Create your workspace account</h1>
-        <p className="mt-2 text-slate-500">This seeds a new employee-style user into the mock backend.</p>
+        <p className="mt-2 text-slate-500">
+          {backendMode === "supabase"
+            ? "Create an account connected to your Supabase workspace."
+            : "This creates a new employee-style user in the mock backend."}
+        </p>
 
         <form className="mt-8 grid gap-4" onSubmit={handleSubmit}>
           <input
@@ -61,11 +67,19 @@ const RegisterPage = () => {
           />
           <input
             className="field"
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="Password"
             value={formState.password}
             onChange={(event) => setFormState((current) => ({ ...current, password: event.target.value }))}
           />
+          <label className="flex items-center gap-2 text-sm text-slate-500">
+            <input
+              type="checkbox"
+              checked={showPassword}
+              onChange={(event) => setShowPassword(event.target.checked)}
+            />
+            Show password
+          </label>
           <div className="grid gap-4 md:grid-cols-2">
             <select
               className="field"

@@ -10,9 +10,10 @@ const LoginPage = () => {
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
   const [formState, setFormState] = useState({
-    email: "admin@workflowpro.com",
-    password: "admin123"
+    email: "",
+    password: ""
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [validationError, setValidationError] = useState("");
 
   const handleSubmit = async (event) => {
@@ -82,11 +83,19 @@ const LoginPage = () => {
             <input
               ref={passwordRef}
               className="field"
-              type="password"
+              type={showPassword ? "text" : "password"}
               placeholder="Password"
               value={formState.password}
               onChange={(event) => setFormState((current) => ({ ...current, password: event.target.value }))}
             />
+            <label className="flex items-center gap-2 text-sm text-slate-500">
+              <input
+                type="checkbox"
+                checked={showPassword}
+                onChange={(event) => setShowPassword(event.target.checked)}
+              />
+              Show password
+            </label>
 
             {(validationError || error) ? (
               <div className="rounded-2xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{validationError || error}</div>
@@ -98,7 +107,7 @@ const LoginPage = () => {
           </form>
 
           <div className="mt-6 text-sm text-slate-500">
-            Need a demo account?{" "}
+            Need an account?{" "}
             <Link className="font-semibold text-brand-700" to="/register">
               Register
             </Link>
