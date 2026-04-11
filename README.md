@@ -163,6 +163,33 @@ Set the same environment variables in your deployment platform:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
 
+### Vercel
+
+This repo includes [vercel.json](./vercel.json) so React Router routes rewrite to `index.html`.
+
+Suggested project settings:
+
+- Framework preset: `Vite`
+- Build command: `npm run build`
+- Output directory: `dist`
+
+### Netlify
+
+This repo includes [netlify.toml](./netlify.toml) so client-side routes resolve correctly.
+
+Suggested project settings:
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+
+### Production checklist for static hosting
+
+1. Create the hosting project and connect the Git repository.
+2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the hosting dashboard.
+3. Set the production site URL in Supabase Auth to match the deployed frontend URL.
+4. Add the production URL to Supabase Redirect URLs.
+5. Deploy and verify direct navigation to `/`, `/tasks`, `/projects`, and `/reports`.
+
 ## Notes
 
 - The current admin invite flow creates a workspace profile, not a full auth user from the server side.

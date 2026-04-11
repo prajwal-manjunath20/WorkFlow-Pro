@@ -83,6 +83,33 @@ create table if not exists public.notifications (
   created_at timestamptz not null default now()
 );
 
+create index if not exists idx_projects_deadline
+on public.projects (deadline);
+
+create index if not exists idx_tasks_project_id
+on public.tasks (project_id);
+
+create index if not exists idx_tasks_assignee_id
+on public.tasks (assignee_id);
+
+create index if not exists idx_tasks_due_date
+on public.tasks (due_date);
+
+create index if not exists idx_tasks_status_updated_at
+on public.tasks (status, updated_at desc);
+
+create index if not exists idx_task_comments_task_id_created_at
+on public.task_comments (task_id, created_at desc);
+
+create index if not exists idx_task_activity_task_id_created_at
+on public.task_activity (task_id, created_at desc);
+
+create index if not exists idx_notifications_user_id_created_at
+on public.notifications (user_id, created_at desc);
+
+create index if not exists idx_notifications_user_id_read
+on public.notifications (user_id, read);
+
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
