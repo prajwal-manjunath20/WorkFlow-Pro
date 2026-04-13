@@ -34,6 +34,10 @@ const ProjectDetailPage = () => {
 
   const handleAiSummary = async () => {
     if (aiSummary) return; // cached
+    if (projectTasks.length === 0) {
+      setAiSummary("This project currently has no tasks attached to it. Please create some tasks to generate an AI status summary.");
+      return;
+    }
     const usersById = Object.fromEntries(users.map((u) => [u.id, u]));
     const taskContext = projectTasks
       .map((t) => {
