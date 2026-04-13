@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const MODEL = "gemini-1.5-flash";
+const MODEL = "gemini-flash-latest";
 
 /**
  * Thin wrapper around the Gemini API.
