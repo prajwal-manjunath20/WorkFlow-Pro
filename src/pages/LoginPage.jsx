@@ -46,24 +46,11 @@ const LoginPage = () => {
             <div className="text-sm uppercase tracking-[0.35em] text-brand-100">WorkFlow Pro</div>
             <h1 className="mt-6 font-display text-5xl font-bold">Manage projects like an internal enterprise platform.</h1>
             <p className="mt-6 text-lg text-brand-100">
-              {backendMode === "supabase"
-                ? "Supabase mode is active. Sign in with a registered account from your project."
-                : "Mock mode is active. Use the seeded accounts to explore admin operations, employee task flows, reporting, and collaboration."}
+              Streamline your workflow with real-time collaboration, AI-driven insights, and enterprise-grade task tracking.
             </p>
-            {backendMode === "mock" ? (
-              <div className="mt-8 rounded-3xl bg-white/10 p-5 text-sm">
-                <div className="font-semibold">Demo credentials</div>
-                <div className="mt-3 space-y-1">
-                  <div>Admin: admin@workflowpro.com / admin123</div>
-                  <div>Employee: nisha@workflowpro.com / employee123</div>
-                </div>
-              </div>
-            ) : (
-              <div className="mt-8 rounded-3xl bg-white/10 p-5 text-sm">
-                <div className="font-semibold">Supabase backend</div>
-                <div className="mt-3">Run the SQL files in `/supabase`, add your `.env`, then sign in with a created account.</div>
-              </div>
-            )}
+            <div className="mt-8 rounded-3xl bg-white/10 p-5 text-sm leading-relaxed text-brand-100">
+              Please sign in with your enterprise credentials. If you are exploring this project as a guest, please use the <strong className="text-white">Register</strong> link to create your own demo workspace.
+            </div>
           </div>
         </section>
 
