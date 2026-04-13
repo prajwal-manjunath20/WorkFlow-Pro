@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import Modal from "../components/common/Modal";
 import StatusBadge from "../components/common/StatusBadge";
+import Skeleton from "../components/ui/Skeleton";
 import { createProject, deleteProject, updateProject } from "../features/projects/projectsSlice";
 import { calculateProjectProgress, formatDate } from "../utils/helpers";
 import { useAuth } from "../context/AuthContext";
@@ -19,6 +20,7 @@ const ProjectsPage = () => {
   const dispatch = useDispatch();
   const { currentUser } = useAuth();
   const projects = useSelector((state) => state.projects.items);
+  const projectStatus = useSelector((state) => state.projects.status);
   const tasks = useSelector((state) => state.tasks.items);
   const users = useSelector((state) => state.users.items);
   const nameRef = useRef(null);
@@ -102,57 +104,73 @@ const ProjectsPage = () => {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-2">
-        {filteredProjects.map((project) => {
-          const projectTasks = tasks.filter((task) => task.projectId === project.id);
-          const progress = calculateProjectProgress(project.id, tasks);
-          return (
-            <article key={project.id} className="panel p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="font-display text-2xl font-bold">{project.name}</h3>
-                  <p className="mt-2 text-sm text-slate-600">{project.description}</p>
+        {projectStatus === "loading" ? (
+          [1, 2, 3, 4].map((i) => (
+            <div key={i} className="panel p-6">
+              <Skeleton className="mb-2 h-7 w-3/4 rounded-2xl" />
+              <Skeleton className="h-4 w-full rounded" />
+              <Skeleton className="mt-1 h-4 w-5/6 rounded" />
+              <Skeleton className="mt-5 h-3 w-full rounded-full" />
+              <div className="mt-5 grid gap-2">
+                <Skeleton className="h-4 w-1/2 rounded" />
+                <Skeleton className="h-4 w-2/3 rounded" />
+              </div>
+            </div>
+          ))
+        ) : (
+          filteredProjects.map((project) => {
+            const projectTasks = tasks.filter((task) => task.projectId === project.id);
+            const progress = calculateProjectProgress(project.id, tasks);
+            return (
+              <article key={project.id} className="panel p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-2xl font-bold">{project.name}</h3>
+                    <p className="mt-2 text-sm text-slate-600">{project.description}</p>
+                  </div>
+                  <StatusBadge value={project.status} />
                 </div>
-                <StatusBadge value={project.status} />
-              </div>
 
-              <div className="mt-5">
-                <div className="mb-2 flex justify-between text-sm">
-                  <span>Progress</span>
-                  <span>{progress}%</span>
+                <div className="mt-5">
+                  <div className="mb-2 flex justify-between text-sm">
+                    <span>Progress</span>
+                    <span>{progress}%</span>
+                  </div>
+                  <div className="h-3 rounded-full bg-slate-200">
+                    <div className="h-3 rounded-full bg-brand-500 transition-all duration-500" style={{ width: `${progress}%` }} />
+                  </div>
                 </div>
-                <div className="h-3 rounded-full bg-slate-200">
-                  <div className="h-3 rounded-full bg-brand-500" style={{ width: `${progress}%` }} />
+
+                <div className="mt-5 grid gap-2 text-sm text-slate-600">
+                  <div>Deadline: {formatDate(project.deadline)}</div>
+                  <div>Members: {project.memberIds.map((id) => users.find((user) => user.id === id)?.name).join(", ")}</div>
+                  <div>Tasks: {projectTasks.length}</div>
                 </div>
-              </div>
 
-              <div className="mt-5 grid gap-2 text-sm text-slate-600">
-                <div>Deadline: {formatDate(project.deadline)}</div>
-                <div>Members: {project.memberIds.map((id) => users.find((user) => user.id === id)?.name).join(", ")}</div>
-                <div>Tasks: {projectTasks.length}</div>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Link to={`/projects/${project.id}`} className="btn-secondary">
-                  View details
-                </Link>
-                {currentUser.role === "Admin" ? (
-                  <>
-                    <button type="button" className="btn-ghost" onClick={() => openEdit(project)}>
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-ghost text-rose-700"
-                      onClick={() => window.confirm("Delete this project and its tasks?") && dispatch(deleteProject(project.id))}
-                    >
-                      Delete
-                    </button>
-                  </>
-                ) : null}
-              </div>
-            </article>
-          );
-        })}
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link to={`/projects/${project.id}`} className="btn-secondary" aria-label={`View details of ${project.name}`}>
+                    View details
+                  </Link>
+                  {currentUser.role === "Admin" ? (
+                    <>
+                      <button type="button" className="btn-ghost" onClick={() => openEdit(project)} aria-label={`Edit project ${project.name}`}>
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-ghost text-rose-700"
+                        onClick={() => window.confirm("Delete this project and its tasks?") && dispatch(deleteProject(project.id))}
+                        aria-label={`Delete project ${project.name}`}
+                      >
+                        Delete
+                      </button>
+                    </>
+                  ) : null}
+                </div>
+              </article>
+            );
+          })
+        )}
       </div>
 
       <Modal title={editingProject ? "Edit project" : "Create project"} open={modalOpen} onClose={() => setModalOpen(false)}>

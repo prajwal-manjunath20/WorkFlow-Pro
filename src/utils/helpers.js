@@ -49,11 +49,13 @@ export const statusTone = {
   Done: "bg-emerald-100 text-emerald-700"
 };
 
+const STATUS_WEIGHT = { "To Do": 0, "In Progress": 50, "Review": 80, "Done": 100 };
+
 export const calculateProjectProgress = (projectId, tasks) => {
   const projectTasks = tasks.filter((task) => task.projectId === projectId);
   if (!projectTasks.length) return 0;
-  const complete = projectTasks.filter((task) => task.status === "Done").length;
-  return Math.round((complete / projectTasks.length) * 100);
+  const totalWeight = projectTasks.reduce((sum, task) => sum + (STATUS_WEIGHT[task.status] ?? 0), 0);
+  return Math.round(totalWeight / (projectTasks.length * 100) * 100);
 };
 
 export const buildCsv = (rows) =>

@@ -1,5 +1,13 @@
 # WorkFlow Pro
 
+**Live Demo:** [work-flow-pro-ruby.vercel.app](https://work-flow-pro-ruby.vercel.app)
+
+*Enterprise task and project management dashboard with React, Redux Toolkit, Recharts, and Supabase.*
+
+**Topics:** `react` `dashboard` `project-management` `task-management` `vite` `redux-toolkit` `supabase` `enterprise-app`
+
+---
+
 WorkFlow Pro is an enterprise-style task and project management dashboard built with React 18. It simulates a real internal productivity platform with role-based access, project planning, task operations, reporting, notifications, profile settings, and a live Supabase backend.
 
 ## Highlights
