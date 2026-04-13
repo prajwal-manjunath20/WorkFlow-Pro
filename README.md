@@ -34,19 +34,7 @@ WorkFlow Pro is an enterprise-style task and project management dashboard built 
 - **PWA:** Vite PWA Plugin & Workbox Window
 - **Testing:** Jest & React Testing Library
 
-## Backend Modes
 
-### Supabase mode
-
-When `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are present, the app uses:
-
-- Supabase Auth for login and registration
-- Supabase Postgres for app data
-- Row Level Security policies from `supabase/schema.sql`
-
-### Mock mode
-
-If the env vars are missing, the app falls back to an in-browser mock backend so the UI still works locally without any external setup.
 
 ## Available Roles
 
