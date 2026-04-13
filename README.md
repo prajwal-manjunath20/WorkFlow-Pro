@@ -12,32 +12,27 @@ WorkFlow Pro is an enterprise-style task and project management dashboard built 
 
 ## Highlights
 
-- JWT/session-based authentication with protected routes
-- Role-based access for `Admin` and `Employee`
-- Dashboard summary cards and charts powered by live task/project data
-- Project management with search, filters, status tracking, and member assignment
-- Task management with Kanban board, list view, comments, activity log, and filters
-- Admin user management and team overview
-- Notifications center with unread state and mark-as-read flows
-- Profile and settings page with theme toggle and avatar preview
-- Global search across tasks, projects, and users
-- Reports page with print-friendly layout and CSV export
-- Supabase-backed persistence with mock fallback for local demo mode
-- Jest + React Testing Library coverage for core UI behavior
+- **Google Gemini AI:** AI-driven executive project summaries and intelligent due-date suggestions.
+- **Realtime Sync:** Supabase Realtime integration for live task updates across connected clients.
+- **Enterprise Features:** In-app time tracking stopwatches, drag-and-drop file attachments, and `@mention` autocomplete.
+- **Advanced Analytics:** Dynamic Recharts including Ideal vs. Actual Burndown charts, 52-week Activity Heatmaps, and Team Velocity Stacked Bar charts.
+- **Fluid UX:** `framer-motion` backed page transitions, staggered Kanban card animations, and skeleton loading states.
+- **Command Palette:** A global `Cmd+K` interface for debounced, keyboard-navigable search across all records.
+- **Approval Workflow:** Employee tasks move to "Review", where Admins must explicitly "Approve" or "Request Changes".
+- **PWA & Offline Support:** Native installability and `vite-plugin-pwa` service workers triggering accessible offline toasts.
+- **Authentication:** JWT/session-based auth with protected routes and role-based access control (`Admin` vs `Employee`).
+- **Full Customization:** Profile settings with dynamic avatar preview and system-wide Dark Mode toggles.
 
 ## Tech Stack
 
-- React 18
-- Vite
-- React Router v6
-- Redux Toolkit
-- Axios
-- Supabase
-- Recharts
-- Tailwind CSS
-- CSS Modules
-- Jest
-- React Testing Library
+- **Framework:** React 18 & Vite
+- **State & Routing:** Redux Toolkit & React Router v6
+- **Backend as a Service:** Supabase (Auth, Postgres DB, Storage, Realtime)
+- **AI Integration:** Google Gemini API (`gemini-1.5-flash`)
+- **UI & Animations:** Tailwind CSS & Framer Motion
+- **Data Visualization:** Recharts
+- **PWA:** Vite PWA Plugin & Workbox Window
+- **Testing:** Jest & React Testing Library
 
 ## Project Structure
 
